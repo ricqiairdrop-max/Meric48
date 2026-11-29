@@ -3,61 +3,77 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MERIC48 | The Meme Movement</title>
-<meta name="description" content="MERIC48 - A community-driven meme coin on Solana.">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MERIC48 | Solana Meme Project</title>
+<meta name="description" content="MERIC48 - The meme. The community. The movement.">
+<meta name="theme-color" content="#090909">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:#090909;color:#fff;font-family:Arial,sans-serif}
-:root{--orange:#ff9d00;--gold:#ffd166;--muted:#aaa;--panel:#141414}
-a{color:inherit;text-decoration:none}
-header{display:flex;align-items:center;justify-content:space-between;padding:20px 7%;border-bottom:1px solid #222;position:sticky;top:0;background:#090909;z-index:10}
-.logo{font-size:22px;font-weight:900;color:var(--orange)}
-nav{display:flex;gap:20px;font-size:14px;color:#ccc}
+body{background:#080808;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
+:root{--orange:#ff9d00;--gold:#ffd34d;--panel:#121212;--muted:#aaa}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:99;background:#080808eF;border-bottom:1px solid #3c2800;padding:15px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;color:var(--orange)}
+nav{display:flex;gap:22px;font-size:14px;color:#ddd}
 nav a:hover{color:var(--orange)}
-.hero{min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 20px;background:radial-gradient(ellipse at center,#251500 0%,#090909 70%)}
-.hero-inner{max-width:850px}
-.pill{display:inline-block;border:1px solid #664300;border-radius:50px;padding:8px 15px;color:var(--gold);font-size:12px;letter-spacing:2px}
-.hero h1{font-size:clamp(50px,12vw,100px);color:var(--orange);font-weight:900;letter-spacing:-3px;margin:25px 0}
-.mascot{font-size:100px;filter:drop-shadow(0 0 20px #ff990055)}
-.hero p{color:#bbb;line-height:1.8;max-width:600px;margin:auto}
-.buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{padding:14px 22px;border-radius:8px;background:var(--orange);color:#111;font-weight:bold;display:inline-block}
-.btn.secondary{background:#171717;color:#fff;border:1px solid #333}
+.hero{padding:75px 6%;min-height:570px;background:radial-gradient(ellipse at 75% 45%,#392000 0%,#120d05 35%,#080808 75%);display:flex;align-items:center}
+.hero-inner{width:1100px;max-width:100%;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
+.tag{display:inline-block;border:1px solid #9b6400;color:var(--gold);border-radius:50px;padding:10px 18px;letter-spacing:2px;font-size:12px}
+.hero h1{font-size:clamp(50px,8vw,95px);line-height:1;color:#ffae00;margin:25px 0;text-shadow:0 0 25px #ff980044}
+.hero h2{font-size:23px;line-height:1.5;margin-bottom:20px}
+.hero h2 span{color:var(--orange)}
+.hero p{color:#bbb;line-height:1.8}
+.dog{font-size:clamp(140px,28vw,270px);text-align:center;filter:drop-shadow(0 0 30px #ff9d0055);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;padding:14px 22px;border-radius:12px;background:linear-gradient(135deg,#ffb900,#ff8700);color:#111;font-weight:bold}
+.btn.dark{background:#111;color:#fff;border:1px solid #6c4800}
 .btn:hover{transform:translateY(-2px)}
-section{padding:75px 20px}
-.wrap{max-width:1050px;margin:auto}
-.heading{text-align:center;margin-bottom:35px}
-.heading h2{font-size:34px;color:var(--orange);margin-bottom:12px}
-.heading p{color:var(--muted);line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid #282828;border-radius:16px;padding:25px}
-.card h3{color:var(--gold);margin-bottom:14px}
-.card p{color:#bbb;line-height:1.7;font-size:14px}
-.stat{text-align:center}
-.stat strong{display:block;color:var(--orange);font-size:30px;margin-bottom:10px}
-.tokenbox{max-width:700px;margin:auto;background:#141414;border:1px solid #333;border-radius:18px;padding:30px}
-.supply{text-align:center;font-size:36px;color:var(--orange);font-weight:900;margin:20px 0}
-.bar{height:12px;border-radius:20px;background:#333;overflow:hidden;margin:10px 0 18px}
-.fill{height:100%;background:linear-gradient(90deg,#ff9500,#ffd166);border-radius:20px}
-.alloc{display:flex;justify-content:space-between;color:#ddd;font-size:14px;margin-top:12px}
-.note{font-size:12px;color:#777;margin-top:20px;line-height:1.6}
-.roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.phase{border-left:3px solid var(--orange)}
-.phase span{font-size:12px;color:var(--orange);letter-spacing:2px}
-.phase h3{margin:12px 0;color:#fff}
-.phase p{color:#aaa;line-height:1.8;font-size:14px}
-.community{text-align:center;background:radial-gradient(ellipse at center,#251500,#090909)}
-footer{text-align:center;padding:30px;color:#777;border-top:1px solid #222;font-size:12px}
-@media(max-width:600px){
-header{padding:18px 5%}
+section{padding:65px 5%}
+.wrap{max-width:1100px;margin:auto}
+.heading{text-align:center;margin-bottom:32px}
+.heading h2{color:var(--orange);font-size:32px;margin-bottom:12px}
+.heading p{color:#aaa;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(145deg,#181818,#0e0e0e);border:1px solid #573900;border-radius:16px;padding:25px;box-shadow:0 0 15px #ff980008}
+.card h3{color:var(--gold);margin-bottom:12px}
+.card p{font-size:14px;color:#bbb;line-height:1.8}
+.symbol{font-size:42px;margin-bottom:15px}
+.token{border:1px solid #664500;border-radius:20px;padding:30px;background:radial-gradient(ellipse at top,#211500,#101010 70%);max-width:800px;margin:auto}
+.supply{text-align:center;font-size:clamp(32px,8vw,58px);font-weight:900;color:var(--gold);margin:15px 0}
+.sub{text-align:center;color:var(--orange);font-weight:bold}
+.alloc{display:flex;justify-content:space-between;font-size:15px;margin-top:18px;color:#ddd}
+.bar{height:10px;background:#333;border-radius:20px;margin-top:8px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#ff8500,#ffd34d);border-radius:20px}
+.warning{color:#888;font-size:12px;line-height:1.7;margin-top:25px}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.phase{border-top:2px solid var(--orange)}
+.phase small{color:var(--orange);font-weight:bold;letter-spacing:1px}
+.phase h3{margin:15px 0}
+.community{background:radial-gradient(ellipse at center,#301b00,#080808 75%)}
+.join{border:1px solid #9b6400;border-radius:20px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.join h2{font-size:30px}
+.join h2 span{color:var(--orange)}
+.join p{color:#bbb;margin-top:10px}
+footer{border-top:1px solid #333;padding:30px 5%;color:#777;font-size:12px;line-height:1.8}
+.foot{max-width:1100px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:750px){
+header{padding:14px 4%;flex-wrap:wrap;gap:14px}
+.logo{font-size:20px}
 nav{gap:12px;font-size:12px}
-.hero h1{letter-spacing:-2px}
-section{padding:55px 18px}
-.heading h2{font-size:28px}
+.hero{padding:60px 6%}
+.hero-inner{grid-template-columns:1fr;text-align:center}
+.dog{grid-row:1;font-size:150px}
+.hero h1{font-size:60px}
+.btns{justify-content:center}
+.cards{grid-template-columns:1fr}
+.road{grid-template-columns:1fr 1fr}
+.join{justify-content:center;text-align:center}
+.join h2{font-size:26px}
+section{padding:50px 5%}
 }
+@media(max-width:400px){nav{gap:9px}.road{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -68,41 +84,46 @@ section{padding:55px 18px}
 <a href="#about">About</a>
 <a href="#tokenomics">Tokenomics</a>
 <a href="#roadmap">Roadmap</a>
+<a href="#community">Community</a>
 </nav>
 </header>
 
-<main>
 <div class="hero">
 <div class="hero-inner">
-<div class="pill">SOLANA MEME PROJECT</div>
-<div class="mascot">🐕</div>
+<div>
+<div class="tag">⚡ SOLANA MEME PROJECT</div>
 <h1>MERIC48</h1>
-<p>The meme. The community. The movement.
-Welcome to Meric48 — a meme coin concept built for fun, community and the Solana ecosystem.</p>
-<div class="buttons">
-<a class="btn" href="#about">Explore Meric48</a>
-<a class="btn secondary" href="#tokenomics">Tokenomics</a>
+<h2>The meme. <span>The community.</span> The movement.</h2>
+<p>Welcome to Meric48 — a meme coin concept built for fun, community and the Solana ecosystem.</p>
+<div class="btns">
+<a class="btn" href="#about">🚀 Explore Meric48</a>
+<a class="btn dark" href="#tokenomics">📊 Tokenomics</a>
 </div>
+</div>
+<div class="dog">🐕</div>
 </div>
 </div>
 
 <section id="about">
 <div class="wrap">
 <div class="heading">
-<h2>Welcome to Meric48</h2>
-<p>A community-first meme project. No promises, just memes and community spirit.</p>
+<h2>ABOUT MERIC48</h2>
+<p>Welcome to Meric48. A community-first meme project.</p>
 </div>
-<div class="grid">
+<div class="cards">
 <div class="card">
-<h3>🐕 Meme Culture</h3>
-<p>Built around internet humor, a playful mascot and a community that loves memes.</p>
+<div class="symbol">🐶</div>
+<h3>Meme Culture</h3>
+<p>Built around internet humor, playful memes and a mascot that represents the community.</p>
 </div>
 <div class="card">
-<h3>⚡ Solana</h3>
+<div class="symbol">◎</div>
+<h3>Solana</h3>
 <p>Our project concept is designed for the Solana blockchain ecosystem.</p>
 </div>
 <div class="card">
-<h3>🌎 Community</h3>
+<div class="symbol">👥</div>
+<h3>Community</h3>
 <p>Community growth, transparency and participation are the spirit of Meric48.</p>
 </div>
 </div>
@@ -112,30 +133,25 @@ Welcome to Meric48 — a meme coin concept built for fun, community and the Sola
 <section id="tokenomics">
 <div class="wrap">
 <div class="heading">
-<h2>Tokenomics</h2>
-<p>Proposed allocation — subject to final implementation and verification.</p>
+<h2>TOKENOMICS</h2>
+<p>Proposed allocation. Subject to final implementation and verification.</p>
 </div>
-<div class="tokenbox">
+<div class="token">
 <p style="text-align:center;color:#aaa">Proposed Total Supply</p>
 <div class="supply">48,000,000</div>
-<p style="text-align:center;color:#ff9d00;font-weight:bold">MERIC48</p>
+<div class="sub">MERIC48</div>
 
-<div class="alloc"><span>Liquidity</span><strong>40%</strong></div>
+<div class="alloc"><span>🟠 Liquidity</span><strong>40%</strong></div>
 <div class="bar"><div class="fill" style="width:40%"></div></div>
-
-<div class="alloc"><span>Community</span><strong>20%</strong></div>
+<div class="alloc"><span>🟣 Community</span><strong>20%</strong></div>
 <div class="bar"><div class="fill" style="width:20%"></div></div>
-
-<div class="alloc"><span>Marketing</span><strong>10%</strong></div>
+<div class="alloc"><span>🔵 Marketing</span><strong>10%</strong></div>
 <div class="bar"><div class="fill" style="width:10%"></div></div>
-
-<div class="alloc"><span>Developer</span><strong>10%</strong></div>
+<div class="alloc"><span>🟢 Developer</span><strong>10%</strong></div>
 <div class="bar"><div class="fill" style="width:10%"></div></div>
-
-<div class="alloc"><span>Reserve</span><strong>20%</strong></div>
+<div class="alloc"><span>🟡 Reserve</span><strong>20%</strong></div>
 <div class="bar"><div class="fill" style="width:20%"></div></div>
-
-<p class="note">These allocations are a proposal, not proof of tokens minted, liquidity deposited, locked funds or current ownership. Actual implementation will be disclosed separately.</p>
+<p class="warning">These allocations are a proposal, not proof of tokens minted, liquidity deposited, locked funds or current ownership. Actual implementation will be disclosed separately.</p>
 </div>
 </div>
 </section>
@@ -143,59 +159,55 @@ Welcome to Meric48 — a meme coin concept built for fun, community and the Sola
 <section id="roadmap">
 <div class="wrap">
 <div class="heading">
-<h2>Roadmap</h2>
+<h2>ROADMAP</h2>
 <p>The proposed journey of Meric48.</p>
 </div>
-<div class="roadmap">
+<div class="road">
 <div class="card phase">
-<span>PHASE 01</span>
-<h3>Foundation</h3>
-<p>Branding, mascot, website and project identity.</p>
+<small>01 — FOUNDATION</small>
+<h3>Branding</h3>
+<p>Website, mascot, identity and project foundation.</p>
 </div>
 <div class="card phase">
-<span>PHASE 02</span>
-<h3>Community</h3>
+<small>02 — COMMUNITY</small>
+<h3>Growth</h3>
 <p>Community channels, memes and project updates.</p>
 </div>
 <div class="card phase">
-<span>PHASE 03</span>
-<h3>Launch Preparation</h3>
-<p>Token creation, tokenomics implementation and security transparency.</p>
+<small>03 — PREPARATION</small>
+<h3>Launch</h3>
+<p>Token creation, transparency and security preparation.</p>
 </div>
 <div class="card phase">
-<span>PHASE 04</span>
-<h3>Ecosystem</h3>
-<p>Explore community growth and future opportunities. No guarantees.</p>
+<small>04 — ECOSYSTEM</small>
+<h3>Expansion</h3>
+<p>Explore community growth and future opportunities.</p>
 </div>
 </div>
 </div>
 </section>
 
-<section class="community">
+<section id="community" class="community">
 <div class="wrap">
-<div class="heading">
-<h2>Join the Movement</h2>
-<p>Community links will be added after official channels are created.</p>
+<div class="join">
+<div>
+<h2>Join the <span>Movement</span></h2>
+<p>Be part of the Meric48 community. Let's grow together!</p>
 </div>
-<div class="buttons">
-<a class="btn secondary" href="#about">Discover Meric48</a>
+<div class="btns">
+<a class="btn" href="#about">🐾 Discover Meric48</a>
+</div>
 </div>
 </div>
 </section>
-
-<section>
-<div class="wrap">
-<div class="heading">
-<h2>Risk Disclaimer</h2>
-<p>MERIC48 is a meme coin concept. Crypto assets are highly volatile and may lose all their value. This website does not constitute financial advice or promise returns. Token status, allocation and liquidity must be independently verified. Participate at your own risk.</p>
-</div>
-</div>
-</section>
-</main>
 
 <footer>
-<p>© 2026 MERIC48 · Community meme project on Solana</p>
-<p style="margin-top:10px">Made for meme culture.</p>
+<div class="foot">
+<div>◎ © 2026 MERIC48 · Community meme project on Solana</div>
+<div>Made for meme culture.</div>
+</div>
+<p style="text-align:center;margin-top:20px">Risk Disclaimer: MERIC48 is a meme coin concept. Crypto assets are highly volatile and may lose all their value. This website does not constitute financial advice or promise returns. Participate at your own risk.</p>
 </footer>
+
 </body>
 </html>
